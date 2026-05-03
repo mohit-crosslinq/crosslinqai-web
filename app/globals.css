@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f4f6fa;
+  --foreground: #0c1222;
+  --muted: #5c6578;
+  --border: rgba(15, 23, 42, 0.12);
+  --accent: #2563eb;
+  --accent-glow: rgba(37, 99, 235, 0.35);
+  --panel: rgba(255, 255, 255, 0.72);
+  --grid-line: rgba(15, 23, 42, 0.06);
+  --star: rgba(15, 23, 42, 0.15);
+}
+
+.dark {
+  --background: #05070a;
+  --foreground: #e8edf5;
+  --muted: #8b96ab;
+  --border: rgba(148, 163, 184, 0.15);
+  --accent: #3b82f6;
+  --accent-glow: rgba(59, 130, 246, 0.45);
+  --panel: rgba(12, 16, 24, 0.75);
+  --grid-line: rgba(148, 163, 184, 0.08);
+  --star: rgba(226, 232, 240, 0.35);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.25);
+}
+
+.card-hover-blue {
+  transition: border-color 160ms ease, box-shadow 180ms ease;
+}
+
+.card-hover-blue:hover {
+  border-color: rgba(59, 130, 246, 0.62) !important;
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.26);
+}
+
+.dark .card-hover-blue:hover {
+  border-color: rgba(96, 165, 250, 0.72) !important;
+  box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.34);
+}
